@@ -12,15 +12,15 @@
 <body>
     <header>
             <div class="header-1">
-                <div class="logo"><img src="/Imagens/Logo.png" /></div>
+                <div class="logo"><img src="Imagens/logo.png" alt="logo"/></div>
                 <div class="Redes-Sociais">
                     <ul>
                         <li><a href="https://www.facebook.com/garagen.porecatu" target="_blank"><img
-                                    src="/Imagens/facebook.1024x1018.png" height="25px"></a>
+                                    src="Imagens/facebook.1024x1018.png" height="25px" alt="facebook"></a>
                         </li>
-                        <li><a href="" target="_blank"><img src="/Imagens/whats.png" height="25px"></a></li>
+                        <li><a href="" target="_blank"><img src="Imagens/whats.png" height="25px" alt="WhatsApp"></a></li>
                         <li><a href="https://www.instagram.com/porecatu_garage/" target="_blank"><img
-                                    src="/Imagens/Insta.png" height="25px"></a></li>
+                                    src="Imagens/Insta.png" height="25px" alt="instagram"></a></li>
                     </ul>
                 </div>
             </div>
@@ -29,14 +29,14 @@
         <div class="header-2">
             <div class="menus">
                 <ul>
-                    <li><a href="/index.html">Home</a></li>
-                    <li><a href="/Subpaginas/Quem_Somos.html">Quem
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="Subpaginas/Quem_Somos.html">Quem
                             Somos</a></li>
-                    <li><a href="/Subpaginas/Serviços.html">Serviços</a>
+                    <li><a href="Subpaginas/Serviços.html">Serviços</a>
                     </li>
-                    <li><a href="/Subpaginas/Dúvidas.html">Dúvidas</a>
+                    <li><a href="Subpaginas/Dúvidas.html">Dúvidas</a>
                     </li>
-                    <li><a href="/Subpaginas/Fale_Conosco.html">Fale
+                    <li><a href="Subpaginas/Fale_Conosco.html">Fale
                             Conosco</a></li>
 
                 </ul>
@@ -48,35 +48,34 @@
             <input placeholder="Buscar" type="text" />
         </div>
         <section class="conteiner-1">
-            <div class="overlay">
-                <div class="slideshow-container">
-                    <!-- Imagens do Slideshow -->
-                    <div class="slide fade">
-                        <a href="">
-                            <img src="Imagens/Carros.jpeg" style="width:100%">
-                            <div class="text">Confira os veículos disponíveis</div>
-                        </a>
-                    </div>
-                    <div class="slide fade">
-                        <a href="/Subpaginas/Quem_Somos.html">
-                            <img src="Imagens/Quem Somos_1.jpeg" style="width:100%">
-                            <div class="text">Quem somos?</div>
-                        </a>
-                    </div>
-                    <div class="slide fade">
-                        <a href="">
-                            <img src="Imagens/Formas de Pagamento.jpg" style="width:100%">
-                            <div class="text">Veja os termos de pagamento</div>
-                        </a>
-                    </div>
-                </div>
+    <div class="overlay">
+        <div class="slideshow-container">
+            <!-- Imagens do Slideshow -->
+            <div class="slide fade">
+                <a href="">
+                    <img src="Imagens/Carros.jpeg" style="width:100%" alt="Carros">
+                    <div class="text">Confira os veículos disponíveis</div>
+                </a>
             </div>
-        </section>
-        <div>
-            <!-- Setas de navegação -->
+            <div class="slide fade">
+                <a href="/Subpaginas/Quem_Somos.html">
+                    <img src="Imagens/Quem Somos_1.jpeg" style="width:100%" alt="Quem Somos">
+                    <div class="text">Quem somos?</div>
+                </a>
+            </div>
+            <div class="slide fade">
+                <a href="">
+                    <img src="Imagens/Formas de Pagamento.jpg" style="width:100%" alt="Formas de Pagamento">
+                    <div class="text">Veja os termos de pagamento</div>
+                </a>
+            </div>
+
+            <!-- Setas de navegação dentro do container -->
             <a class="prev" onclick="changeSlide(-1)"><img src="Imagens/SetaEsqueda.png" alt="Previous" class="arrow"></a>
             <a class="next" onclick="changeSlide(1)"><img src="Imagens/SetaDireita.png" alt="Next" class="arrow"></a>
         </div>
+    </div>
+</section>
         <section class="hotbar">
             <div class="container-2">
                 <aside class="filter-bar">
@@ -129,9 +128,20 @@
                         </select>
                     </div>
                 </aside>
-                <article class="product-grid">
-                    <!-- Produtos serão renderizados dinamicamente aqui -->
-                </article>
+               <section class="produtos-container">
+  <div id="contador-produtos" class="contador-produtos"></div>
+  <article class="product-grid"></article>
+  <!-- Detalhes do Produto -->
+<section id="product-details" style="display: none;">
+  <h2 id="detail-nome"></h2>
+  <img id="detail-imagem" src="" alt="" />
+  <p id="detail-descricao"></p>
+  <p id="detail-valor"></p>
+  <button id="close-details">Fechar</button>
+</section>
+
+</section>
+
                 <div class="pagination"></div>
             </div>
         </section>

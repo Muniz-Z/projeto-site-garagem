@@ -15,7 +15,7 @@ body {
 
 @font-face {
     font-family: 'MinhaFonte';
-    src: url('/Fonte\ texto/Poppins-Medium.ttf') format('truetype');
+    src: url('../Fonte\ texto/Poppins-Medium.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
@@ -36,7 +36,7 @@ header::after {
     /* Espessura da linha */
     background-color: #d6d7db;
     /* Cor da linha */
-    background-image: linear-gradient(90deg, #71F79F 0%, #13d69f 92.32%);
+    background-image: linear-gradient(90deg, #b1b3b24f 0%, #cad4d165 92.32%);
     /* Opcional: cor gradiente */
     z-index: 1;
     /* Garante que a linha fique acima do conteúdo abaixo */
@@ -48,16 +48,16 @@ header::after {
     /* Espaço entre os elementos (logo à esquerda, redes sociais à direita) */
     align-items: center;
     /* Alinha verticalmente os itens ao centro */
-    padding: 35px 100px;
+    padding: 20px 50px;
     /* Ajuste de espaçamento interno */
     background-color: #ECEDF2;
     /* Cor de fundo opcional */
 }
 
 .logo img {
-    max-height: 80px;
+    max-height: 60px;
     /* Ajuste a altura máxima da logo, se necessário */
-    width: 190px;
+    width: 170px;
     height: auto;
 }
 
@@ -74,13 +74,19 @@ header::after {
 }
 
 .Redes-Sociais ul li a img {
-    height: 35px;
+    height: 25px;
     width: auto;
 }
 
+.menus {
+    text-align: center;  /* centraliza os itens inline */
+    width: 100%;         /* ocupar toda a largura, pra centralizar mesmo */
+    /* float: left;  remove o float para não empurrar para esquerda */
+    margin: 0 auto;      /* para centralizar o container, se quiser */
+}
 
 .menus-urls {
-    width: 100%;
+width: 100%;
     height: 100px;
     background-color: #ffffff;
     border-bottom: 3px solid #d6d7db8e;
@@ -107,8 +113,8 @@ header::after {
     font-family: 'MinhaFonte';
     color: black;
     text-decoration: none;
-    font-size: 1.1em;
-    text-shadow: 10px, 10px, 5px rgb(31, 31, 31);
+    font-size: 1.2em;
+    text-shadow: 10px 10px 5px rgb(31, 31, 31);
     text-transform: uppercase;
 }
 
@@ -120,13 +126,6 @@ header::after {
     cursor: default;
     /* Altera o cursor para o padrão */
 }
-
-.menus {
-    text-align: center;
-    width: 93%;
-    float: left;
-}
-
 @media (max-width: 818px) {
     .menus {
         flex-direction: inherit;
@@ -175,16 +174,25 @@ header::after {
     .menus ul li a {
         font-size: 0.6em;
     }
+
+    .menus ul li a.active {
+        border-bottom: none;
+        background-color: #E11138;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 5px;
+    }
 }
+
 
 .busca {
     width: 80%;
-    PADDING-LEFT: 20%;
+    padding-left: 20%;
     padding-bottom: 30px;
 }
 
 .busca input {
-    background-image: url('/Imagens/Search.png');
+    background-image: url('../Imagens/Search.png');
     background-repeat: no-repeat;
     background-position: 98%;
     height: 80px;
@@ -214,49 +222,50 @@ header::after {
 }
 
 .conteiner-1 {
-    box-shadow: 2px 2px 2px #d6d7db86;
+    box-shadow: 2px 2px 8px #d6d7db86; /* sombra mais suave e maior */
+    margin-top: 20px; /* dar um espaçamento do topo */
 }
 
 .slideshow-container {
     position: relative;
-    max-width: 50%;
-    margin-left: 25%;
-    /* Adiciona margem superior para mover o slideshow para baixo */
+    max-width: 60%;      /* aumentei um pouco para não ficar muito pequeno */
+    margin: 20px auto;   /* centraliza horizontalmente e dá margem vertical */
 }
 
 .slide {
-    display: flex;
+    display: none;       /* padrão: escondido, o JS exibe o atual */
+    position: relative;  /* para o texto e setas posicionarem dentro */
 }
 
 .slide img {
+    width: 100%;         /* imagem ocupa toda largura do slide */
     height: auto;
-    border-radius: 5px;
-    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.548);
+    border-radius: 8px;
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.35);
+    display: block;      /* remove espaço em branco de inline-block */
 }
 
 .text {
-    font-family: "MinhaFonte";
+    font-family: "MinhaFonte", sans-serif;
     color: #f2f2f2;
-    font-size: 24px;
+    font-size: 20px;       /* ajuste para ficar proporcional */
     font-weight: bold;
     position: absolute;
-    bottom: 20px;
-    /* Ajuste conforme necessário */
+    bottom: 15px;
     left: 50%;
     transform: translateX(-50%);
     text-align: center;
-    background-color: rgba(0, 0, 0, 0.5);
-    /* Fundo semitransparente */
-    padding: 10px;
-    width: 80%;
-    /* Ajuste conforme necessário */
-    border-radius: 5px;
-    text-shadow: 3px 3px 3px rgba(0, 0, 0, 0.507);
+    background-color: rgba(0, 0, 0, 0.6); /* fundo mais escuro */
+    padding: 8px 12px;
+    width: auto;
+    max-width: 90%;
+    border-radius: 6px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+    box-sizing: border-box;
 }
 
 .arrow {
-    width: 30px;
-    /* Ajuste conforme necessário */
+    width: 35px;     /* ligeiramente maior para facilitar o clique */
     height: auto;
 }
 
@@ -265,43 +274,38 @@ header::after {
     cursor: pointer;
     position: absolute;
     top: 50%;
-    width: auto;
-    padding: 4px;
-    margin-top: auto;
-    transition: 0.6s ease;
+    transform: translateY(-50%);
+    padding: 4px; /* um pouco de área clicável */
     user-select: none;
     z-index: 1000;
-    background: none;
-    /* Remove fundo */
-    border: none;
-    /* Remove borda */
-    background-color: #000;
+    background: transparent; /* sem fundo */
+    border: none; /* sem borda */
+    transition: opacity 0.3s ease;
+}
+
+.prev {
+    left: 10px;
 }
 
 .next {
-    right: 0;
+    right: 10px;
 }
 
 .prev:hover,
 .next:hover {
-    opacity: 0.7;
-    /* Ajusta a opacidade ao passar o mouse */
+    opacity: 0.7; /* efeito suave ao passar o mouse */
+    filter: drop-shadow(0 0 3px rgba(0,0,0,0.4)); /* sombra leve para destacar */
 }
-
 /* Animação fade */
 .fade {
     animation-name: fade;
-    animation-duration: 3.0s;
+    animation-duration: 1.2s;
+    animation-timing-function: ease-in-out;
 }
 
 @keyframes fade {
-    from {
-        opacity: .4
-    }
-
-    to {
-        opacity: 1
-    }
+    from {opacity: 0.4;}
+    to {opacity: 1;}
 }
 
 .container-2 {
@@ -309,55 +313,73 @@ header::after {
     max-width: 1200px;
     margin: 20px auto;
     margin-top: 150px;
-    gap: 60px;
-    /* Espaço entre a barra de filtros e a grade de produtos */
+    gap: 30px; /* menos espaço entre filtro e cards */
 }
-
+.contador-produtos {
+  padding: 10px 0;
+  font-weight: bold;
+  font-size: 16px;
+}
 .filter-bar {
-    width: 18%;
+    width: 250px;
+    max-height: 650px; /* altura máxima, ajuste como preferir */
     padding: 20px;
+     flex-shrink: 0;
     background-color: #E11138;
     border-radius: 5px;
     margin-right: 20px;
-    /* Espaço entre a barra de filtros e a grade de produtos */
-    margin-left: -300px;
-    /* Remove a margem esquerda */
+    position: relative;
 }
 
 .filter-group {
-    font-family: "MinhaFonte";
+    font-family: "MinhaFonte", sans-serif;
     color: white;
     margin-bottom: 20px;
-    text-shadow: 3px 3px 3px rgba(0, 0, 0, 0.589);
+    text-shadow: 3px 3px 3px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;  /* label em cima do select */
 }
 
 .filter-group label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    cursor: pointer; /* Indica que o label é clicável */
+    user-select: none;
 }
 
 .filter-group select,
 .filter-group input {
     width: 100%;
-    padding: 8px;
-    border: 1px solid #ccc;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    border: 1px solid #ce003eb2;
     border-radius: 5px;
+    outline-offset: 2px;
+    outline-color: #d11313;
+    transition: border-color 0.3s ease;
+    cursor: pointer;
+    font-family: "MinhaFonte", sans-serif;
 }
 
+.filter-group select:focus,
+.filter-group input:focus {
+    border-color: #d61313;
+    box-shadow: 0 0 5px #f7050588;
+}
 .product-grid {
     flex: 1;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 25px;
-    padding-left: 40px;
+    padding-left: 15px; /* ou 0, depende do alinhamento que preferir */
 }
 
 .product-card {
     background-color: #fff;
     border: 1px solid #ddd;
     border-radius: 5px;
-    padding: 45px;
+    padding: 30px; /* reduzido de 45px para 30px */
     text-align: center;
 }
 
@@ -370,15 +392,14 @@ header::after {
 .product-card h2 {
     font-family: "MinhaFonte";
     font-size: 1em;
-    margin: 10px 0;
-    /* Ajustei a margem do título */
+    margin: 8px 0; /* margem um pouco menor */
 }
 
 .product-card p {
     font-family: "MinhaFonte";
     font-size: 0.9em;
     color: #666;
-    margin-bottom: 10px;
+    margin-bottom: 8px; /* margem um pouco menor */
 }
 
 .product-card .button {
@@ -386,14 +407,113 @@ header::after {
     display: inline-block;
     margin-top: 10px;
     padding: 10px 20px;
-    background-color: #2E2D37;
+    background-color: #E11138;
     color: #fff;
     text-decoration: none;
     border-radius: 5px;
 }
 
 .product-card .button:hover {
-    background-color: #515155;
+    background-color: #f01b42;
+}
+#product-details {
+  display: none;
+  border: 1px solid #ccc;
+  padding: 20px;
+  margin-top: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  max-width: 600px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+#product-details img {
+  max-width: 100%;
+  max-height: 300px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+#product-details h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+#product-details p {
+  font-size: 1rem;
+  color: #333;
+  margin: 5px 0;
+}
+
+#product-details button {
+  margin-top: 15px;
+  padding: 8px 16px;
+  background-color: #d32f2f;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#product-details button:hover {
+  background-color: #b71c1c;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+/* Responsividade para telas menores */
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        padding-left: 10px;
+    }
+
+    .product-card {
+        padding: 20px;
+    }
+
+    .product-card h2 {
+        font-size: 0.95em;
+    }
+
+    .product-card p {
+        font-size: 0.85em;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr; /* Um card por linha */
+        gap: 15px;
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    .product-card {
+        padding: 15px;
+    }
+
+    .product-card h2 {
+        font-size: 0.9em;
+    }
+
+    .product-card p {
+        font-size: 0.8em;
+    }
+
+    .product-card .button {
+        padding: 8px 16px;
+        font-size: 0.9em;
+    }
 }
 
 .borda_baixo {
@@ -469,26 +589,59 @@ header::after {
 
 .ultimo_logo {
     background-color: #E11138;
-    padding: 5px;
+    padding: 20px;
     width: 100%;
+    display: flex;
+    justify-content: center;
     align-items: center;
 }
 
 .arrumando_itens {
-    margin: 30px 700px 0 720px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 90%;
+    text-align: center;
 }
 
 .ultimo_logo img {
-    align-items: center;
-    padding: 0 95px;
-    height: flex;
+    max-width: 150px;
+    height: auto;
+    margin-bottom: 10px;
 }
 
 .ultimo_logo address {
     font-family: "MinhaFonte";
     color: white;
     text-align: center;
-    height: 80px;
     text-shadow: 3px 3px 3px rgba(0, 0, 0, 0.589);
-    padding-top: 7px;
+    font-style: normal;
+    line-height: 1.4em;
+    word-wrap: break-word;
+}
+/* 🔽 Responsividade para telas menores */
+@media (max-width: 1024px) {
+     .busca {
+    width: 90%;
+    padding-left: 5%;
+    padding-top: 5%;
+  }
+  .busca input {
+    height: 60px;
+    font-size: 16px;
+    background-position: 96%;
+  }
+}
+
+@media (max-width: 600px) {
+    .busca {
+    width: 95%;
+    padding-left: 2%;
+    padding-top: 6%;
+  }
+  .busca input {
+    height: 50px;
+    font-size: 14px;
+    background-position: 95%;
+  }
 }

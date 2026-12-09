@@ -4,43 +4,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="Imagens/favicon-16x16.png" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="/CSS/main.css">
-    <link rel="stylesheet" type="text/css" href="/CSS/fale_conosco.css">
+    <link rel="shortcut icon" href="../Imagens/favicon-16x16.png" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="../CSS/main.css">
+    <link rel="stylesheet" type="text/css" href="../CSS/fale_conosco.css">
     <title>Canais de Comunicação</title>
 </head>
 
 <body>
     <header class="Menu-principal">
-        <main>
             <div class="header-1">
-                <div class="logo"><img src="/Imagens/Logo.png" /></div>
+                <div class="logo"><img src="../Imagens/Logo.png" alt="Logo Garagem"/></div>
                 <div class="Redes-Sociais">
                     <ul>
                         <li><a href="https://www.facebook.com/garagen.porecatu" target="_blank"><img
-                                    src="/Imagens/facebook.1024x1018.png" height="25px"></a>
+                                    src="../Imagens/facebook.1024x1018.png" height="25px" alt="Facebook"></a>
                         </li>
-                        <li><a href="" target="_blank"><img src="/Imagens/whats.png" height="25px"></a></li>
+                        <li><a href="" target="_blank"><img src="../Imagens/whats.png" height="25px" alt="WhatsApp"></a></li>
                         <li><a href="https://www.instagram.com/porecatu_garage/" target="_blank"><img
-                                    src="/Imagens/Insta.png" height="25px"></a></li>
+                                    src="../Imagens/Insta.png" height="25px" alt="instagram"></a></li>
                     </ul>
                 </div>
             </div>
-        </main>
     </header>
     <div class="divider"></div>
     <nav class="col-new menus-urls">
         <div class="header-2">
             <div class="menus">
                 <ul>
-                    <li><a href="/index.html">Home</a></li>
-                    <li><a href="/Subpaginas/Quem_Somos.html">Quem
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../Subpaginas/Quem_Somos.html">Quem
                             Somos</a></li>
-                    <li><a href="/Subpaginas/Serviços.html">Serviços</a>
+                    <li><a href="../Subpaginas/Serviços.html">Serviços</a>
                     </li>
-                    <li><a href="/Subpaginas/Dúvidas.html">Dúvidas</a>
+                    <li><a href="../Subpaginas/Dúvidas.html">Dúvidas</a>
                     </li>
-                    <li><a href="/Subpaginas/Fale_Conosco.html">Fale
+                    <li><a href="../Subpaginas/Fale_Conosco.html">Fale
                             Conosco</a></li>
 
                 </ul>
@@ -82,31 +80,22 @@
         </div>
         <div class="Feedback">
             <h2>Este artigo foi útil?</h2>
-            <div class="Buttons">
+            <form class="Buttons">
 
                 <button class="botao" id="botao1" onclick="toggleActive('botao1')">Sim</button>
                 <button class="botao" id="botao2" onclick="toggleActive('botao2')">Não</button>
-            </div>
+            </form>
         </div>
-        <script>
-            function toggleActive(id) {
-            var botao = document.getElementById(id);
-            var botoes = document.getElementsByClassName('botao');
-            for (var i = 0; i < botoes.length; i++) {
-                botoes[i].classList.remove('ativo');
-            }
-            botao.classList.add('ativo');
-        }
-        </script>
         <footer>
             <div class="ultimo_logo">
                 <div class="arrumando_itens">
-                    <img src="/Imagens/logo.png" alt="logo_final">
+                    <img src="../Imagens/logo.png" alt="logo_final">
                     <address>Rua Vereador Vilas Boas, n°808 , Porecatu - PR</address>
                 </div>
             </div>
         </footer>
-        <script src="/JS/main.js"></script>
+        <script src="../JS/main.js" defer></script>
+        <script src="../JS/Fale_conosco.js"></script>
 </body>
 
 

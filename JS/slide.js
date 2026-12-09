@@ -1,24 +1,48 @@
 let slideIndex = 0;
-showSlides();
+let slides = document.getElementsByClassName("slide");
+let slideInterval;
 
-function showSlides() {
-    let slides = document.getElementsByClassName("slide");
-    for (let i = 0; i < slides.length; i++) {
-        slides[i].style.display = "none";  
-    }
-    slideIndex++;
-    if (slideIndex > slides.length) {slideIndex = 1}    
-    slides[slideIndex - 1].style.display = "block";  
-    setTimeout(showSlides, 6000); // Muda a imagem a cada 3 segundos
+function showSlide(index) {
+  // Ajusta índice para circular
+  if (index >= slides.length) slideIndex = 0;
+  else if (index < 0) slideIndex = slides.length - 1;
+  else slideIndex = index;
+
+  // Esconde todos os slides
+  for (let slide of slides) {
+    slide.style.display = "none";
+  }
+  // Mostra o slide atual
+  slides[slideIndex].style.display = "block";
 }
 
+function nextSlide() {
+  showSlide(slideIndex + 1);
+}
+
+function prevSlide() {
+  showSlide(slideIndex - 1);
+}
+
+function startSlideShow() {
+  slideInterval = setInterval(nextSlide, 6000);
+}
+
+function resetSlideShow() {
+  clearInterval(slideInterval);
+  startSlideShow();
+}
+
+// Inicializa
+showSlide(slideIndex);
+startSlideShow();
+
+// Funções que você chama nas setas:
 function changeSlide(n) {
-    let slides = document.getElementsByClassName("slide");
-    slideIndex += n;
-    if (slideIndex > slides.length) {slideIndex = 1}
-    if (slideIndex < 1) {slideIndex = slides.length}
-    for (let i = 0; i < slides.length; i++) {
-        slides[i].style.display = "none";  
-    }
-    slides[slideIndex - 1].style.display = "block";
+  if (n === 1) {
+    nextSlide();
+  } else if (n === -1) {
+    prevSlide();
+  }
+  resetSlideShow();  // reinicia o timer ao clicar nas setas
 }

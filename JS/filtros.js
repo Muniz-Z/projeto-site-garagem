@@ -12,92 +12,89 @@ document.addEventListener('DOMContentLoaded', function () {
         {
             nome: 'Gol G4 (Branco)',
             imagem: 'Imagens/Gol G4.jpeg',
-            descricao: 'R$ 22.000,00',
+            descricao: 'Descrição Gol',
             categoria: 'carros',
             marca: 'Chevrolet',
             ano: 2016,
             completo: true,
-            valor: 2200000
+            valor: 220000,
         },
         {
             nome: 'Titan',
-            imagem: 'Imagens/2.png',
-            descricao: 'R$ 8.000,00',
+            imagem: 'Imagens/titan.jpg',
+            descricao: 'Descrição Titan',
             categoria: 'motos',
             marca: 'Honda',
             cilindrada: '150cc',
             ano: 2006,
             eletrica: false,
-            valor: 9000
+            valor: 9000,
         },
         {
-            nome: 'Produto 1 Carro',
+            nome: 'Agile',
             imagem: 'Imagens/Agile.jpeg',
             descricao: 'Descrição do produto 1.',
             categoria: 'carros',
             marca: 'Chevrolet',
             ano: 2018,
             completo: true,
-            valor: 320000
+            valor: 320000,
         },
         {
             nome: 'New Beetle (Vermelho)',
             imagem: 'Imagens/NewBatlee.jpeg',
-            descricao: '45.000,00',
+            descricao: 'Descrição New',
             categoria: 'carros',
             marca: 'Chevrolet',
             ano: 2009,
             completo: true,
-            valor: 4500000
+            valor: 4500000,
         },
         {
-            nome: 'Produto 2 Moto',
-            imagem: 'Imagens/2.png',
+            nome: 'Biz',
+            imagem: 'Imagens/biz.jpg',
             descricao: 'Descrição do produto 2.',
             categoria: 'motos',
             marca: 'Suzuki',
             cilindrada: '600cc',
             ano: 2019,
             eletrica: false,
-            valor: 13000
+            valor: 13000,
         },
         {
-            nome: 'Produto 2 Moto',
-            imagem: 'Imagens/2.png',
-            descricao: 'Descrição do produto 2.',
+            nome: 'Hb20',
+            imagem: 'Imagens/hb20.jpg',
+            descricao: 'Descrição do produto 3.',
+            categoria: 'carros',
+            marca: 'Chevrolet',
+            ano: 2010,
+            eletrica: false,
+            valor: 320000,
+        },
+        {
+            nome: 'Kawasaki',
+            imagem: 'Imagens/kawasaki.jpg',
+            descricao: 'Descrição do produto 4.',
             categoria: 'motos',
             marca: 'Honda',
             cilindrada: '300cc',
-            ano: 2021,
+            ano: 2024,
             eletrica: false,
-            valor: 10000
+            valor: 20000,
         },
         {
-            nome: 'Produto 2 Moto',
-            imagem: 'Imagens/2.png',
-            descricao: 'Descrição do produto 2.',
-            categoria: 'motos',
-            marca: 'Honda',
-            cilindrada: '300cc',
-            ano: 2021,
+            nome: 'Astra',
+            imagem: 'Imagens/astra.png',
+            descricao: 'Descrição do produto 5.',
+            categoria: 'carros',
+            marca: 'Chevrolet',
+            ano: 2010,
             eletrica: false,
-            valor: 10000
-        },
-        {
-            nome: 'Produto 2 Moto',
-            imagem: 'Imagens/2.png',
-            descricao: 'Descrição do produto 2.',
-            categoria: 'motos',
-            marca: 'Honda',
-            cilindrada: '300cc',
-            ano: 2021,
-            eletrica: false,
-            valor: 10000
+            valor: 15000,
         },
     ];
 
     renderProducts();
-
     categoriaSelect.addEventListener('change', function () {
         toggleCompletoFilter();
         toggleEletricaFilter();
@@ -113,13 +110,13 @@ document.addEventListener('DOMContentLoaded', function () {
     function renderProducts() {
         productGrid.innerHTML = '';
 
-        var categoriaSelecionada = categoriaSelect.value;
-        var marcaSelecionada = marcaSelect.value;
-        var anoSelecionado = anoSelect.value;
-        var valorSelecionado = valorSelect.value;
-        var cilindradaSelecionada = cilindradaSelect.value;
-        var eletricaMotosSelecionada = eletricaMotosSelect.value;
-        var completoSelecionado = completoSelect.value;
+        var categoriaSelecionada = categoriaSelect?.value || '';
+        var marcaSelecionada = marcaSelect?.value || '';
+        var anoSelecionado = anoSelect?.value || '';
+        var valorSelecionado = valorSelect?.value || '';
+        var cilindradaSelecionada = cilindradaSelect?.value || '';
+        var eletricaMotosSelecionada = eletricaMotosSelect?.value || '';
+        var completoSelecionado = completoSelect?.value || '';
 
         var filteredProducts = products.filter(function (produto) {
             return (
@@ -133,11 +130,18 @@ document.addEventListener('DOMContentLoaded', function () {
             );
         });
 
+        var contadorContainer = document.getElementById('contador-produtos');
+        contadorContainer.innerHTML = '';
+
         if (filteredProducts.length === 0) {
             var noProductsMessage = document.createElement('p');
             noProductsMessage.textContent = 'Nenhum produto encontrado com as características selecionadas.';
-            productGrid.appendChild(noProductsMessage);
+            contadorContainer.appendChild(noProductsMessage);
         } else {
+            var totalMessage = document.createElement('p');
+            totalMessage.textContent = `Exibindo ${filteredProducts.length} produto(s) encontrado(s).`;
+            contadorContainer.appendChild(totalMessage);
+
             filteredProducts.forEach(function (produto) {
                 var productCard = document.createElement('div');
                 productCard.classList.add('product-card');
@@ -147,13 +151,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 var productImg = document.createElement('img');
                 productImg.src = produto.imagem;
-                productImg.alt = produto.nome;
+                productImg.alt = `Imagem do produto ${produto.nome}`;
 
                 var productName = document.createElement('h2');
                 productName.textContent = produto.nome;
 
                 var productDescription = document.createElement('p');
                 productDescription.textContent = produto.descricao;
+
+                var productPrice = document.createElement('p');
+                productPrice.classList.add('product-price');
+                productPrice.textContent = produto.valor.toLocaleString('pt-BR', {
+                    style: 'currency',
+                    currency: 'BRL'
+                });
 
                 var productButton = document.createElement('a');
                 productButton.href = '#';
@@ -164,84 +175,59 @@ document.addEventListener('DOMContentLoaded', function () {
                 productCard.appendChild(productLink);
                 productCard.appendChild(productName);
                 productCard.appendChild(productDescription);
+                productCard.appendChild(productPrice);
                 productCard.appendChild(productButton);
 
                 productGrid.appendChild(productCard);
             });
         }
 
-        updateFilters(categoriaSelecionada, marcaSelecionada, anoSelecionado, valorSelecionado, cilindradaSelecionada, completoSelecionado, eletricaMotosSelecionada);
+        updateFilters(
+            categoriaSelecionada,
+            marcaSelecionada,
+            anoSelecionado,
+            valorSelecionado,
+            cilindradaSelecionada,
+            completoSelecionado,
+            eletricaMotosSelecionada
+        );
     }
 
     function toggleCompletoFilter() {
         var categoriaSelecionada = categoriaSelect.value;
         var completoFilter = document.getElementById('completo-filtro');
-        
-        if (categoriaSelecionada === 'carros' || categoriaSelecionada === 'todos') {
-            completoFilter.style.display = 'block';
-        } else {
-            completoFilter.style.display = 'none';
-            completoSelect.value = '';
-        }
+        completoFilter.style.display = (categoriaSelecionada === 'carros' || categoriaSelecionada === 'todos') ? 'block' : 'none';
+        if (categoriaSelecionada !== 'carros' && categoriaSelecionada !== 'todos') completoSelect.value = '';
     }
 
     function toggleEletricaFilter() {
         var categoriaSelecionada = categoriaSelect.value;
         var eletricaFilter = document.getElementById('eletrica-filtro');
-        
-        if (categoriaSelecionada === 'motos' || categoriaSelecionada === 'todos') {
-            eletricaFilter.style.display = 'block';
-        } else {
-            eletricaFilter.style.display = 'none';
-            eletricaMotosSelect.value = '';
-        }
+        eletricaFilter.style.display = (categoriaSelecionada === 'motos' || categoriaSelecionada === 'todos') ? 'block' : 'none';
+        if (categoriaSelecionada !== 'motos' && categoriaSelecionada !== 'todos') eletricaMotosSelect.value = '';
     }
 
     function updateFilters(categoria, marca, ano, valor, cilindrada, completo, eletrica) {
         resetFilters(marca, ano, valor, cilindrada, completo, eletrica);
 
-        var carrosFilters = {
-            marcas: [],
-            anos: [],
-            valores: []
-        };
-
-        var motosFilters = {
-            marcas: [],
-            cilindradas: [],
-            anos: [],
-            valores: []
-        };
+        var carrosFilters = { marcas: [], anos: [], valores: [] };
+        var motosFilters = { marcas: [], cilindradas: [], anos: [], valores: [] };
 
         products.forEach(function (produto) {
             if (produto.categoria === 'carros') {
-                if (!carrosFilters.marcas.includes(produto.marca)) {
-                    carrosFilters.marcas.push(produto.marca);
-                }
-                if (!carrosFilters.anos.includes(produto.ano)) {
-                    carrosFilters.anos.push(produto.ano);
-                }
-                if (!carrosFilters.valores.includes(produto.valor)) {
-                    carrosFilters.valores.push(produto.valor);
-                }
+                if (!carrosFilters.marcas.includes(produto.marca)) carrosFilters.marcas.push(produto.marca);
+                if (!carrosFilters.anos.includes(produto.ano)) carrosFilters.anos.push(produto.ano);
+                if (!carrosFilters.valores.includes(produto.valor)) carrosFilters.valores.push(produto.valor);
             } else if (produto.categoria === 'motos') {
-                if (!motosFilters.marcas.includes(produto.marca)) {
-                    motosFilters.marcas.push(produto.marca);
-                }
-                if (!motosFilters.cilindradas.includes(produto.cilindrada)) {
-                    motosFilters.cilindradas.push(produto.cilindrada);
-                }
-                if (!motosFilters.anos.includes(produto.ano)) {
-                    motosFilters.anos.push(produto.ano);
-                }
-                if (!motosFilters.valores.includes(produto.valor)) {
-                    motosFilters.valores.push(produto.valor);
-                }
+                if (!motosFilters.marcas.includes(produto.marca)) motosFilters.marcas.push(produto.marca);
+                if (!motosFilters.cilindradas.includes(produto.cilindrada)) motosFilters.cilindradas.push(produto.cilindrada);
+                if (!motosFilters.anos.includes(produto.ano)) motosFilters.anos.push(produto.ano);
+                if (!motosFilters.valores.includes(produto.valor)) motosFilters.valores.push(produto.valor);
             }
         });
 
-        if (categoria === 'todos' || categoria === '' ) {
-            fillFilterOptions(motosFilters, 'motos', marca, ano, valor, cilindrada, completo, carrosFilters,completo ) 
+        if (categoria === 'todos' || categoria === '') {
+            fillFilterOptions(motosFilters, 'motos', marca, ano, valor, cilindrada, completo);
             fillFilterOptions(carrosFilters, 'carros', marca, ano, valor, cilindrada, completo);
         } else if (categoria === 'carros') {
             fillFilterOptions(carrosFilters, 'carros', marca, ano, valor, cilindrada, completo);
@@ -261,52 +247,34 @@ document.addEventListener('DOMContentLoaded', function () {
         var cilindradaSelectElement = document.getElementById('cilindrada-motos');
         var completoSelectElement = document.getElementById('completo-carros');
 
-        // Limpar opções existentes, exceto a opção "Selecione"
         clearSelectOptions(marcaSelectElement);
         clearSelectOptions(anoSelectElement);
         clearSelectOptions(valorSelectElement);
         clearSelectOptions(cilindradaSelectElement);
 
-        // Função para limpar opções mantendo a opção "Selecione"
-        function clearSelectOptions(selectElement) {
-            while (selectElement.options.length > 1) {
-                selectElement.remove(1);
-            }
-        }
-
-        // Utilizar um conjunto para garantir que cada opção seja única
-        var uniqueOptions = new Set();
-
-        filters.marcas.forEach(function (marca) {
-            uniqueOptions.add(marca);
-        });
-
-        // Converter Set para Array e ordenar
-        var uniqueOptionsArray = Array.from(uniqueOptions).sort();
-
-        uniqueOptionsArray.forEach(function (marca) {
+        filters.marcas.sort().forEach(function (marca) {
             var optionElement = document.createElement('option');
             optionElement.value = marca;
             optionElement.textContent = marca;
             marcaSelectElement.appendChild(optionElement);
         });
 
-        filters.anos.forEach(function (ano) {
+        filters.anos.sort((a, b) => a - b).forEach(function (ano) {
             var optionElement = document.createElement('option');
             optionElement.value = ano;
             optionElement.textContent = ano;
             anoSelectElement.appendChild(optionElement);
         });
 
-        filters.valores.forEach(function (valor) {
+        filters.valores.sort((a, b) => a - b).forEach(function (valor) {
             var optionElement = document.createElement('option');
             optionElement.value = valor;
-            optionElement.textContent = valor;
+            optionElement.textContent = `R$ ${valor.toLocaleString('pt-BR')}`;
             valorSelectElement.appendChild(optionElement);
         });
 
         if (category === 'motos') {
-            filters.cilindradas.forEach(function (cilindrada) {
+            filters.cilindradas.sort().forEach(function (cilindrada) {
                 var optionElement = document.createElement('option');
                 optionElement.value = cilindrada;
                 optionElement.textContent = cilindrada;
@@ -321,20 +289,19 @@ document.addEventListener('DOMContentLoaded', function () {
         completoSelectElement.value = completo;
     }
 
-    function resetFilters(marca, ano, valor, cilindrada, completo, eletrica) {
-        var marcaSelectElement = document.getElementById('marca');
-        var anoSelectElement = document.getElementById('ano');
-        var valorSelectElement = document.getElementById('valor');
-        var cilindradaSelectElement = document.getElementById('cilindrada-motos');
-        var completoSelectElement = document.getElementById('completo-carros');
-        var eletricaSelectElement = document.getElementById('eletrica-motos');
+    function clearSelectOptions(selectElement) {
+        while (selectElement.options.length > 1) {
+            selectElement.remove(1);
+        }
+    }
 
-        marcaSelectElement.value = marca;
-        anoSelectElement.value = ano;
-        valorSelectElement.value = valor;
-        cilindradaSelectElement.value = cilindrada;
-        completoSelectElement.value = completo;
-        eletricaSelectElement.value = eletrica;
+    function resetFilters(marca, ano, valor, cilindrada, completo, eletrica) {
+        marcaSelect.value = marca;
+        anoSelect.value = ano;
+        valorSelect.value = valor;
+        cilindradaSelect.value = cilindrada;
+        completoSelect.value = completo;
+        eletricaMotosSelect.value = eletrica;
     }
 
     function hideFilter(filterId) {
@@ -351,6 +318,35 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    // ⬇️ NOVO CÓDIGO INTEGRADO AQUI (Veja Mais)
+    productGrid.addEventListener('click', function (event) {
+        if (event.target.classList.contains('button')) {
+            event.preventDefault();
+            var card = event.target.closest('.product-card');
+            var nome = card.querySelector('h2').textContent;
+
+            var produto = products.find(p => p.nome === nome);
+
+            if (produto) {
+                document.getElementById('detail-nome').textContent = produto.nome;
+                document.getElementById('detail-imagem').src = produto.imagem;
+                document.getElementById('detail-imagem').alt = produto.nome;
+                document.getElementById('detail-descricao').textContent = produto.descricao;
+                document.getElementById('detail-valor').textContent = produto.valor.toLocaleString('pt-BR', {
+                    style: 'currency',
+                    currency: 'BRL'
+                });
+
+               productGrid.style.display = 'none';
+document.getElementById('product-details').style.display = 'block';
+            }
+        }
+    });
+
+   document.getElementById('close-details').addEventListener('click', function () {
+    document.getElementById('product-details').style.display = 'none';
+    productGrid.style.display = 'grid';
+});
     toggleCompletoFilter();
     toggleEletricaFilter();
 });
